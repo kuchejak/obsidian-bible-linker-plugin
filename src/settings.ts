@@ -18,8 +18,8 @@ export class SettingsTab extends PluginSettingTab {
 
         containerEl.empty();
 
-        containerEl.createEl("h1", { text: "Copy and Link Bible verses command" });
-        containerEl.createEl("h4", { text: "Functional" });
+        new Setting(containerEl).setName("Copy and Link Bible verses command").setHeading();
+        new Setting(containerEl).setName("Functional").setHeading();
 
         new Setting(containerEl)
             .setName("Verse offset")
@@ -59,7 +59,7 @@ export class SettingsTab extends PluginSettingTab {
                 })
             })
 
-        containerEl.createEl("h4", { text: "Inserted prefixes/postfixes" });
+        new Setting(containerEl).setName("Inserted prefixes/postfixes").setHeading();
 
         new Setting(containerEl)
             .setName("Line prefix")
@@ -114,7 +114,7 @@ export class SettingsTab extends PluginSettingTab {
 					})
 			)
 
-        containerEl.createEl("h4", { text: "Links" });
+        new Setting(containerEl).setName("Links").setHeading();
 
         new Setting(containerEl)
             .setName("Link to last verse?")
@@ -153,7 +153,7 @@ export class SettingsTab extends PluginSettingTab {
             )
 
 
-        containerEl.createEl("h4", { text: "Output format" });
+        new Setting(containerEl).setName("Output format").setHeading();
 
         new Setting(containerEl)
             .setName("Put each verse on a new line?")
@@ -200,7 +200,7 @@ export class SettingsTab extends PluginSettingTab {
 
 
 
-        containerEl.createEl("h4", { text: "Notation" });
+        new Setting(containerEl).setName("Notation").setHeading();
 		containerEl.createEl("p", { text: "Also used in the link command when the \"Show First & Last\" link type is used." });
 
         new Setting(containerEl)
@@ -229,7 +229,7 @@ export class SettingsTab extends PluginSettingTab {
                     })
             )
 
-        containerEl.createEl("h4", { text: "Multiple translations" });
+        new Setting(containerEl).setName("Multiple translations").setHeading();
 
         new Setting(containerEl)
             .setName("Enable multiple translations")
@@ -255,7 +255,7 @@ export class SettingsTab extends PluginSettingTab {
                             const inputPaths = value.split(/\r?\n|\r/); // split user input by lines (regex takes into account all possible line endings)
                             const paths: string[] = [];
                             inputPaths.forEach((path) => { // parse user input for later use
-                                if (path.at(-1) !== "/") { // Add potentially missing '/' to path
+                                if (!path.endsWith("/")) { // Add potentially missing '/' to path
                                     paths.push(path + "/");
                                 }
                                 else {
@@ -285,7 +285,7 @@ export class SettingsTab extends PluginSettingTab {
                 })
 		}
 
-		containerEl.createEl("h4", { text: "Comments" });
+		new Setting(containerEl).setName("Comments").setHeading();
 		containerEl.createEl("p", { text: "Use this if you have comments right in the Biblical text that you want to ignore when copying verses." });
 		new Setting(containerEl)
 			.setName("Comment beginning")
@@ -313,7 +313,7 @@ export class SettingsTab extends PluginSettingTab {
 					})
 			)
 
-		containerEl.createEl("h4", { text: "Convertors" });
+		new Setting(containerEl).setName("Convertors").setHeading();
 		function parseStringToDictionary(input: string): { [key: string]: string } {
 			const dictionary: { [key: string]: string } = {};
 
@@ -368,9 +368,9 @@ export class SettingsTab extends PluginSettingTab {
 			)
         // LINK -------------------------------------------------------------------------------------------------------------
 
-        containerEl.createEl("h1", { text: "Link Bible verses command" });
+        new Setting(containerEl).setName("Link Bible verses command").setHeading();
 
-        containerEl.createEl("h4", { text: "File format" });
+        new Setting(containerEl).setName("File format").setHeading();
         new Setting(containerEl)
             .setName("Link separator")
             .setDesc("This is the separator that will be used when linking, e.g. if you enter '#' here, output will be [[Gen 1#1]]. If you are using headings to mark verses, use '#'. If you are using block references, use '^'.")
@@ -401,7 +401,7 @@ export class SettingsTab extends PluginSettingTab {
             )
 
 
-        containerEl.createEl("h4", { text: "Defaults" });
+        new Setting(containerEl).setName("Defaults").setHeading();
 
         new Setting(containerEl)
             .setName("Link type default value")
@@ -430,7 +430,7 @@ export class SettingsTab extends PluginSettingTab {
 					})
 			);
 
-		containerEl.createEl("h4", { text: "Format" });
+		new Setting(containerEl).setName("Format").setHeading();
 		new Setting(containerEl)
 			.setName("Capitalize book names?")
 			.setDesc(
@@ -445,7 +445,7 @@ export class SettingsTab extends PluginSettingTab {
 					})
 			);
 
-        containerEl.createEl("h4", { text: "Misc" });
+        new Setting(containerEl).setName("Misc").setHeading();
 
         new Setting(containerEl)
             .setName("Verify files?")

@@ -17,9 +17,8 @@ import {numbersToSuperscript} from "../utils/functions";
  */
 export async function getTextOfVerses(app: App, userInput: string, settings: PluginSettings, translationPath: string, linkOnly: boolean, verbose = true): Promise<string> {
 
-    // eslint-disable-next-line prefer-const
-    let { bookAndChapter, beginVerse, endVerse } = parseUserVerseInput(userInput, verbose);
-    bookAndChapter = capitalize(bookAndChapter) // For output consistency
+    const { bookAndChapter: parsedBookAndChapter, beginVerse, endVerse } = parseUserVerseInput(userInput, verbose);
+    const bookAndChapter = capitalize(parsedBookAndChapter) // For output consistency
     const { fileName, tFile } = getTFileByFilename(app, bookAndChapter, translationPath, settings);
     if (tFile) {
         return await createCopyOutput(app, tFile, fileName, beginVerse, endVerse, settings, translationPath, linkOnly, verbose);
@@ -27,7 +26,7 @@ export async function getTextOfVerses(app: App, userInput: string, settings: Plu
         if (verbose) {
             new Notice(`File ${bookAndChapter} not found`);
         }
-        throw "File not found"
+        throw new Error("File not found")
     }
 }
 
@@ -43,13 +42,13 @@ export async function getTextOfVerses(app: App, userInput: string, settings: Plu
 function getVerseText(verseNumber: number, headings: HeadingCache[], lines: string[], keepNewlines: boolean, newLinePrefix: string) {
     if (verseNumber >= headings.length) { // out of range
         new Notice("Verse out of range for given file")
-        throw `VerseNumber ${verseNumber} is out of range of headings with length ${headings.length}`
+        throw new Error(`VerseNumber ${verseNumber} is out of range of headings with length ${headings.length}`)
     }
 
     const headingLine = headings[verseNumber].position.start.line;
     if (headingLine + 1 >= lines.length) { // out of range
         new Notice("Unexpected end of file. Is there an empty verse at the end?")
-        throw `HeadingLine ${headingLine + 1} is out of range of lines with length ${lines}`
+        throw new Error(`HeadingLine ${headingLine + 1} is out of range of lines with length ${lines.length}`)
     }
 
     // This part is necessary for verses that span over multiple lines
@@ -112,11 +111,8 @@ function createBookAndChapterOutput(fileBasename: string, settings: PluginSettin
 	const isOBSK = isOBSKFileRegEx.test(fileBasename);
 	const regex = isOBSK ? isOBSKFileRegEx : bookAndChapterRegEx;
 
-	// eslint-disable-next-line prefer-const
-	let [, book, chapter] = fileBasename.match(regex);
-	if (isOBSK && chapter.toString()[0] === "0") { // remove leading zeros in OBSK chapters (eg. Gen-01)
-		chapter = chapter.substring(1);
-	}
+	const [, book, matchedChapter] = fileBasename.match(regex);
+	const chapter = isOBSK ? matchedChapter.replace(/^0/, "") : matchedChapter; // remove leading zeros in OBSK chapters (eg. Gen-01)
 	return getDisplayBookName(book, settings) + " " + chapter;
 }
 
@@ -166,7 +162,7 @@ async function createCopyOutput(app: App, tFile: TFile, fileName: string, beginV
 		if (verbose) {
 			new Notice("Begin verse is bigger than end verse or chapter maximum")
 		}
-		throw "Begin verse is bigger than end verse or chapter maximum"
+		throw new Error("Begin verse is bigger than end verse or chapter maximum")
 	}
 
 

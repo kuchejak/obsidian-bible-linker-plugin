@@ -59,7 +59,7 @@ export function parseUserVerseInput(userInput: string, verbose = true) {
 			if (verbose) {
 				new Notice(`Wrong format "${userInput}"`);
 			}
-			throw "Could not parse user input";
+			throw new Error("Could not parse user input");
 		}
 	}
 
@@ -87,7 +87,7 @@ export function parseUserBookInput(userInput: string) {
 		}
 		default: {
 			new Notice(`Wrong format "${userInput}"`);
-			throw "Could not parse user input";
+			throw new Error("Could not parse user input");
 		}
 	}
 
@@ -113,8 +113,7 @@ export function getFileByFilename(app: App, filename: string, path: string, sett
 	}
 
 	// Try using input book mapping
-	// eslint-disable-next-line prefer-const
-	let [, book, chapter] = filenameCopy.match(bookAndChapterRegEx);
+	const [, book, chapter] = filenameCopy.match(bookAndChapterRegEx);
 	const convertedBook = settings.inputBookMap[book.toLowerCase()] ?? book;
 	filenameCopy = `${convertedBook} ${chapter}`;
 	tFile = app.metadataCache.getFirstLinkpathDest(filenameCopy, path);
@@ -130,10 +129,8 @@ export function getFileByFilename(app: App, filename: string, path: string, sett
 	}
 
 	// Try adding leading 0
-	if (chapter.length == 1) {
-		chapter = `0${chapter}`;
-	}
-	filenameCopy = `${convertedBook}-${chapter}`;
+	const paddedChapter = chapter.length == 1 ? `0${chapter}` : chapter;
+	filenameCopy = `${convertedBook}-${paddedChapter}`;
 	tFile = app.metadataCache.getFirstLinkpathDest(filenameCopy, path);
 	if (tFile) {
 		return { fileName: filenameCopy, tFile };

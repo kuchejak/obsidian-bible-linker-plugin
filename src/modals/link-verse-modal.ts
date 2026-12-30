@@ -30,7 +30,7 @@ export default class LinkVerseModal extends Modal {
 			);
 			this.close();
 			this.onSubmit(res);
-		} catch (err) {
+		} catch {
 			return;
 		}
 	};
@@ -95,7 +95,7 @@ export default class LinkVerseModal extends Modal {
 		contentEl.onkeydown = (event) => {
 			if (event.key === "Enter") {
 				event.preventDefault();
-				this.handleInput();
+				void this.handleInput();
 			}
 		};
 	}
