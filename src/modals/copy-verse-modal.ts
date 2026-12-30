@@ -6,6 +6,7 @@ import {getTextOfVerses, getTranslationNameFromPath} from "../logic/copy-command
  * Async function for fetching preview
  */
 async function setPreviewText(
+	app: App,
 	previewEl: HTMLTextAreaElement,
 	userInput: string,
 	pluginSettings: PluginSettings,
@@ -14,7 +15,7 @@ async function setPreviewText(
 ) {
 	try {
 		const res = await getTextOfVerses(
-			this.app,
+			app,
 			userInput,
 			pluginSettings,
 			translationPath,
@@ -58,7 +59,7 @@ export default class CopyVerseModal extends Modal {
 			);
 			this.close();
 			this.onSubmit(res);
-		} catch (err) {
+		} catch {
 			return;
 		}
 	};
@@ -80,7 +81,8 @@ export default class CopyVerseModal extends Modal {
 		let previewEl: HTMLTextAreaElement;
 
 		const refreshPreview = () => {
-			setPreviewText(
+			void setPreviewText(
+				this.app,
 				previewEl,
 				this.userInput,
 				this.pluginSettings,
@@ -166,7 +168,7 @@ export default class CopyVerseModal extends Modal {
 		contentEl.onkeydown = (event) => {
 			if (event.key === "Enter") {
 				event.preventDefault();
-				this.handleInput();
+				void this.handleInput();
 			}
 		};
 

@@ -49,25 +49,24 @@ async function getLinksForVerses(
 	useNewLine: boolean,
 	settings: PluginSettings
 ) {
-	// eslint-disable-next-line prefer-const
-	let { bookAndChapter, beginVerse, endVerse } =
+	const { bookAndChapter: parsedBookAndChapter, beginVerse, endVerse } =
 		parseUserVerseInput(userInput);
-	if (settings.shouldCapitalizeBookNames) {
-		bookAndChapter = capitalize(bookAndChapter); // For output consistency
-	}
+	const bookAndChapter = settings.shouldCapitalizeBookNames
+		? capitalize(parsedBookAndChapter) // For output consistency
+		: parsedBookAndChapter;
 	if (settings.verifyFilesWhenLinking) {
 		const { fileName, tFile } = getFileByFilename(app, bookAndChapter, "/", settings);
 		if (!tFile) {
 			new Notice(
 				`File "${fileName}" does not exist and verify files is set to true`
 			);
-			throw `File ${fileName} does not exist, verify files = true`;
+			throw new Error(`File ${fileName} does not exist, verify files = true`);
 		}
 	}
 
 	if (beginVerse > endVerse) {
 		new Notice("Begin verse is bigger than end verse");
-		throw "Begin verse is bigger than end verse";
+		throw new Error("Begin verse is bigger than end verse");
 	}
 
 	let res = "";
@@ -126,7 +125,7 @@ async function getLinksForChapters(
 	const { book, firstChapter, lastChapter } = parseUserBookInput(userInput);
 	if (firstChapter > lastChapter) {
 		new Notice("Begin chapter is bigger than end chapter");
-		throw "Begin chapter is bigger than end chapter";
+		throw new Error("Begin chapter is bigger than end chapter");
 	}
 
 	let res = "";
